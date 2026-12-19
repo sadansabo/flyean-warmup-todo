@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simple to-do lists with user accounts.">
+  <title>Tick | To-Do Lists</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="configBanner" class="banner" hidden>Set SUPABASE_URL and SUPABASE_ANON_KEY in config.js. See README.</div>
+
+  <!-- Signed-out view -->
+  <main id="authView" class="auth" hidden>
+    <div class="card">
+      <h1>Tick</h1>
+      <p class="muted">Simple to-do lists. Sign in to see yours.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabLogin" role="tab" aria-selected="true">Log in</button>
+        <button type="button" id="tabSignup" role="tab" aria-selected="false">Sign up</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+        <p id="authMsg" class="msg" role="alert" aria-live="polite"></p>
+        <button id="authSubmit" class="btn primary wide" type="submit">Log in</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Signed-in view -->
+  <div id="appView" hidden>
+    <header class="top">
+      <strong class="brand">Tick</strong>
+      <span class="spacer"></span>
+      <span id="userEmail" class="muted small"></span>
+      <button id="logoutBtn" class="btn">Log out</button>
+    </header>
+    <div class="layout">
+      <aside class="side">
+        <form id="listForm" class="row">
+          <input id="listName" type="text" placeholder="New list name" maxlength="80" aria-label="New list name">
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+        <ul id="lists" class="lists"></ul>
+      </aside>
+      <section id="main" class="main" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <dialog id="dlg">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgMsg" class="muted"></p>
+    <input id="dlgInput" type="text" maxlength="200" aria-label="Text">
+    <p id="dlgErr" class="msg" role="alert"></p>
+    <div class="row end">
+      <button id="dlgCancel" class="btn" type="button">Cancel</button>
+      <button id="dlgOk" class="btn primary" type="button">OK</button>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
